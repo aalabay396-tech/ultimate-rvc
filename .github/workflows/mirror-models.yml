@@ -14,7 +14,7 @@ jobs:
       TAG: models-v1
       HF_BASE: https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources
     steps:
-      - name: Mirror 24 model assets to release
+      - name: Mirror 31 model and helper assets to release
         run: |
           set -euo pipefail
           FILES=(
@@ -44,6 +44,16 @@ jobs:
             "ffprobe.exe"
           )
 
+          EXTRAS=(
+            "demo__TaylorSwift.zip|https://huggingface.co/damnedraxx/TaylorSwift/resolve/main/TaylorSwift.zip"
+            "demo__Ballad_James.zip|https://huggingface.co/Vermiculos/balladjames/resolve/main/Ballad%20James.zip?download=true"
+            "demo__MMLP.zip|https://huggingface.co/ryolez/MMLP/resolve/main/MMLP.zip"
+            "separator__UVR-MDX-NET-Voc_FT.onnx|https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Voc_FT.onnx"
+            "separator__UVR_MDXNET_KARA_2.onnx|https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR_MDXNET_KARA_2.onnx"
+            "separator__Reverb_HQ_By_FoxJoy.onnx|https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/Reverb_HQ_By_FoxJoy.onnx"
+            "uv-install-0.9.11.sh|https://astral.sh/uv/0.9.11/install.sh"
+          )
+
           gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
             gh release create "$TAG" --repo "${{ github.repository }}" --title "Ultimate RVC Model Assets (v1)" --notes "Self-hosted mirror of Ultimate RVC model assets."
 
@@ -62,4 +72,18 @@ jobs:
             gh release upload "$TAG" "/tmp/mirror/$asset" --repo "${{ github.repository }}" --clobber
             rm -f "/tmp/mirror/$asset"
           done
-          echo "Done mirroring all assets!"
+
+          for entry in "${EXTRAS[@]}"; do
+            asset="${entry%%|*}"
+            url="${entry#*|}"
+            if echo "$EXISTING" | grep -qx "$asset"; then
+              echo "SKIP $asset (already uploaded)"
+              continue
+            fi
+            echo "Downloading extra $asset ..."
+            curl -fL --retry 3 --retry-delay 2 -sS -o "/tmp/mirror/$asset" "$url"
+            echo "Uploading $asset ..."
+            gh release upload "$TAG" "/tmp/mirror/$asset" --repo "${{ github.repository }}" --clobber
+            rm -f "/tmp/mirror/$asset"
+          done
+          echo "Done mirroring all 31 assets!"
