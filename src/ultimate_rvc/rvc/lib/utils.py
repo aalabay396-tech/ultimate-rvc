@@ -129,43 +129,43 @@ def load_embedding(embedder_model, custom_embedder=None):
 
     online_embedders = {
         "contentvec": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/contentvec/pytorch_model.bin"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__contentvec__pytorch_model.bin"
         ),
         "spin": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/spin/pytorch_model.bin"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__spin__pytorch_model.bin"
         ),
         "spin-v2": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/spin-v2/pytorch_model.bin"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__spin-v2__pytorch_model.bin"
         ),
         "chinese-hubert-base": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/chinese_hubert_base/pytorch_model.bin"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__chinese_hubert_base__pytorch_model.bin"
         ),
         "japanese-hubert-base": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/japanese_hubert_base/pytorch_model.bin"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__japanese_hubert_base__pytorch_model.bin"
         ),
         "korean-hubert-base": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/korean_hubert_base/pytorch_model.bin"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__korean_hubert_base__pytorch_model.bin"
         ),
     }
 
     config_files = {
         "contentvec": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/contentvec/config.json"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__contentvec__config.json"
         ),
         "spin": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/spin/config.json"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__spin__config.json"
         ),
         "spin-v2": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/spin-v2/config.json"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__spin-v2__config.json"
         ),
         "chinese-hubert-base": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/chinese_hubert_base/config.json"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__chinese_hubert_base__config.json"
         ),
         "japanese-hubert-base": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/japanese_hubert_base/config.json"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__japanese_hubert_base__config.json"
         ),
         "korean-hubert-base": (
-            "https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources/embedders/korean_hubert_base/config.json"
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/embedders__korean_hubert_base__config.json"
         ),
     }
 
