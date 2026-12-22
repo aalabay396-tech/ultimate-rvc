@@ -16,6 +16,7 @@ from contextlib import suppress
 from functools import cache
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+import urllib.request
 
 from pydantic import ValidationError
 
@@ -145,14 +146,28 @@ def initialize_audio_separator() -> None:
     uses.
 
     """
+    release_base = (
+        "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1"
+    )
     audio_separator = _get_audio_separator()
     for i, separator_model in enumerate(SeparationModel):
-        if not Path(SEPARATOR_MODELS_DIR / separator_model).is_file():
+        model_path = Path(SEPARATOR_MODELS_DIR / separator_model)
+        if not model_path.is_file():
             display_progress(
                 f"Downloading {separator_model}...",
                 i / len(SeparationModel),
             )
-            audio_separator.download_model_files(separator_model)
+            model_path.parent.mkdir(parents=True, exist_ok=True)
+            model_url = f"{release_base}/separator__{separator_model}"
+            try:
+                urllib.request.urlretrieve(model_url, model_path)  # noqa: S310
+            except Exception as e:  # noqa: BLE001
+                logger.warning(
+                    "Failed to download %s from self-hosted release (%s), falling back",
+                    separator_model,
+                    e,
+                )
+                audio_separator.download_model_files(separator_model)
 
 
 def _get_input_audio_path(directory: StrPath) -> Path | None:

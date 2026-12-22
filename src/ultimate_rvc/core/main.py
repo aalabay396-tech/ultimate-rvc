@@ -32,14 +32,17 @@ def download_sample_models() -> None:
     """Download sample RVC models."""
     named_model_links = [
         (
-            "https://huggingface.co/damnedraxx/TaylorSwift/resolve/main/TaylorSwift.zip",
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/demo__TaylorSwift.zip",
             "Taylor Swift",
         ),
         (
-            "https://huggingface.co/Vermiculos/balladjames/resolve/main/Ballad%20James.zip?download=true",
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/demo__Ballad_James.zip",
             "James Hetfield",
         ),
-        ("https://huggingface.co/ryolez/MMLP/resolve/main/MMLP.zip", "Eminem"),
+        (
+            "https://github.com/aalabay396-tech/ultimate-rvc/releases/download/models-v1/demo__MMLP.zip",
+            "Eminem",
+        ),
     ]
     for model_url, model_name in named_model_links:
         if not Path(VOICE_MODELS_DIR / model_name).is_dir():
