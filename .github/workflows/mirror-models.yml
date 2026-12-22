@@ -1,0 +1,65 @@
+name: Mirror model assets to GitHub Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: models-v1
+      HF_BASE: https://huggingface.co/JackismyShephard/ultimate-rvc/resolve/main/Resources
+    steps:
+      - name: Mirror 24 model assets to release
+        run: |
+          set -euo pipefail
+          FILES=(
+            "pretrained_v2/f0D32k.pth"
+            "pretrained_v2/f0D40k.pth"
+            "pretrained_v2/f0D48k.pth"
+            "pretrained_v2/f0G32k.pth"
+            "pretrained_v2/f0G40k.pth"
+            "pretrained_v2/f0G48k.pth"
+            "refinegan/f0D32k.pth"
+            "refinegan/f0G32k.pth"
+            "predictors/rmvpe.pt"
+            "predictors/fcpe.pt"
+            "embedders/contentvec/pytorch_model.bin"
+            "embedders/contentvec/config.json"
+            "embedders/chinese_hubert_base/pytorch_model.bin"
+            "embedders/chinese_hubert_base/config.json"
+            "embedders/japanese_hubert_base/pytorch_model.bin"
+            "embedders/japanese_hubert_base/config.json"
+            "embedders/korean_hubert_base/pytorch_model.bin"
+            "embedders/korean_hubert_base/config.json"
+            "embedders/spin/pytorch_model.bin"
+            "embedders/spin/config.json"
+            "embedders/spin-v2/pytorch_model.bin"
+            "embedders/spin-v2/config.json"
+            "ffmpeg.exe"
+            "ffprobe.exe"
+          )
+
+          gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "${{ github.repository }}" --title "Ultimate RVC Model Assets (v1)" --notes "Self-hosted mirror of Ultimate RVC model assets."
+
+          EXISTING=$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')
+          mkdir -p /tmp/mirror
+
+          for rel in "${FILES[@]}"; do
+            asset="${rel//\//__}"
+            if echo "$EXISTING" | grep -qx "$asset"; then
+              echo "SKIP $asset (already uploaded)"
+              continue
+            fi
+            echo "Downloading $rel -> $asset ..."
+            curl -fL --retry 3 --retry-delay 2 -sS -o "/tmp/mirror/$asset" "$HF_BASE/$rel"
+            echo "Uploading $asset ..."
+            gh release upload "$TAG" "/tmp/mirror/$asset" --repo "${{ github.repository }}" --clobber
+            rm -f "/tmp/mirror/$asset"
+          done
+          echo "Done mirroring all assets!"
